@@ -1,0 +1,73 @@
+<!--
+    cart.html - Carrito de Compras
+    ===============================
+    
+    Muestra los productos que el usuario ha añadido al carrito.
+    Permite vaciar el carrito o proceder al pago.
+    Si está vacío, muestra un mensaje y botón para ir a comprar.
+-->
+{% extends 'base.html' %}
+
+{% block title %}Carrito de Compras - Coyotex{% endblock %}
+
+{% block content %}
+<div class="cart-container">
+    <!-- Título de la página -->
+    <h1 style="margin-bottom: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem;">Tu Carrito</h1>
+
+    <!-- ========== SI HAY PRODUCTOS EN EL CARRITO ========== -->
+    {% if productos %}
+    <div class="cart-items">
+        <!-- Iterar sobre cada producto en el carrito -->
+        {% for producto in productos %}
+        <div class="cart-item">
+            <!-- Placeholder de imagen del producto -->
+            <div
+                style="width: 80px; height: 80px; background: #f0f0f0; display: flex; align-items: center; justify-content: center; margin-right: 1.5rem; border-radius: 4px;">
+                <i class="fas fa-tshirt" style="color: #aaa;"></i>
+            </div>
+
+            <!-- Información del producto -->
+            <div class="cart-item-info">
+                <div class="cart-item-title">{{ producto.nombre }}</div>
+                <div style="color: var(--light-text); font-size: 0.9rem;">Ref: {{ producto.id }}</div>
+            </div>
+
+            <!-- Precio del producto -->
+            <div style="font-weight: 600;">${{ "%.2f"|format(producto.precio) }}</div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Total a pagar -->
+    <div class="cart-total">
+        Total: ${{ "%.2f"|format(total) }}
+    </div>
+
+    <!-- Botones de acción -->
+    <div class="cart-actions">
+        <!-- Botón para vaciar el carrito -->
+        <a href="{{ url_for('store.vaciar_carrito') }}" class="btn btn-secondary" style="width: auto;">Vaciar
+            Carrito</a>
+
+        <!-- Formulario para proceder al pago (POST) -->
+        <form action="{{ url_for('store.checkout') }}" method="POST" style="display: inline;">
+            <button type="submit" class="btn" style="width: auto;">Proceder al Pago</button>
+        </form>
+    </div>
+
+    <!-- ========== SI EL CARRITO ESTÁ VACÍO ========== -->
+    {% else %}
+    <div style="text-align: center; padding: 4rem 0;">
+        <!-- Icono de carrito vacío -->
+        <i class="fas fa-shopping-basket" style="font-size: 4rem; color: #ddd; margin-bottom: 1rem;"></i>
+
+        <!-- Mensaje informativo -->
+        <p style="font-size: 1.2rem; color: var(--light-text);">Tu carrito está vacío.</p>
+
+        <!-- Botón para ir al catálogo -->
+        <a href="{{ url_for('store.index') }}" class="btn" style="width: auto; margin-top: 2rem;">Ir a comprar</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

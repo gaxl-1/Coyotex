@@ -1,0 +1,88 @@
+<!--
+    admin/dashboard.html - Panel de Control de Administración
+    ==========================================================
+    
+    Página principal del panel de administración.
+    Muestra una tabla con todos los productos y opciones para:
+    - Ver pedidos
+    - Crear nuevo producto
+    - Editar productos existentes
+    - Eliminar productos
+    - Cerrar sesión
+-->
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Administración{% endblock %}
+
+{% block content %}
+<!-- Encabezado con título y botones de acción -->
+<div style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center;">
+    <h1>Panel de Control</h1>
+
+    <!-- Botones de navegación del admin -->
+    <div style="display: flex; gap: 1rem;">
+        <a href="{{ url_for('admin.pedidos') }}" class="btn btn-secondary">Ver Pedidos</a>
+        <a href="{{ url_for('admin.nuevo_producto') }}" class="btn">Nuevo Producto</a>
+        <a href="{{ url_for('admin.logout') }}" class="btn btn-secondary"
+            style="border-color: #ccc; color: #666;">Salir</a>
+    </div>
+</div>
+
+<!-- Tabla de productos (con scroll horizontal en móviles) -->
+<div style="overflow-x: auto;">
+    <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+        <!-- Encabezados de la tabla -->
+        <thead>
+            <tr style="background-color: var(--secondary-color); text-align: left;">
+                <th style="padding: 1rem; border-bottom: 2px solid var(--border-color);">ID</th>
+                <th style="padding: 1rem; border-bottom: 2px solid var(--border-color);">Imagen</th>
+                <th style="padding: 1rem; border-bottom: 2px solid var(--border-color);">Nombre</th>
+                <th style="padding: 1rem; border-bottom: 2px solid var(--border-color);">Precio</th>
+                <th style="padding: 1rem; border-bottom: 2px solid var(--border-color);">Acciones</th>
+            </tr>
+        </thead>
+
+        <!-- Cuerpo de la tabla: iterar sobre productos -->
+        <tbody>
+            {% for producto in productos %}
+            <tr style="border-bottom: 1px solid var(--border-color);">
+                <!-- ID del producto -->
+                <td style="padding: 1rem;">{{ producto.id }}</td>
+
+                <!-- Miniatura de la imagen -->
+                <td style="padding: 1rem;">
+                    {% if producto.imagen %}
+                    <img src="{{ url_for('static', filename='images/' + producto.imagen) }}" alt=""
+                        style="width: 40px; height: 40px; object-fit: cover; border-radius: 4px;">
+                    {% else %}
+                    <!-- Placeholder si no hay imagen -->
+                    <div style="width: 40px; height: 40px; background: #eee; border-radius: 4px;"></div>
+                    {% endif %}
+                </td>
+
+                <!-- Nombre del producto -->
+                <td style="padding: 1rem; font-weight: 500;">{{ producto.nombre }}</td>
+
+                <!-- Precio formateado -->
+                <td style="padding: 1rem;">${{ "%.2f"|format(producto.precio) }}</td>
+
+                <!-- Acciones: Editar y Borrar -->
+                <td style="padding: 1rem;">
+                    <!-- Enlace para editar -->
+                    <a href="{{ url_for('admin.editar_producto', id=producto.id) }}"
+                        style="color: var(--primary-color); margin-right: 1rem;">
+                        <i class="fas fa-edit"></i> Editar
+                    </a>
+
+                    <!-- Enlace para eliminar (con confirmación JavaScript) -->
+                    <a href="{{ url_for('admin.eliminar_producto', id=producto.id) }}" style="color: #e74c3c;"
+                        onclick="return confirm('¿Seguro que deseas eliminar este producto?');">
+                        <i class="fas fa-trash"></i> Borrar
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

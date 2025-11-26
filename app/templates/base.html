@@ -1,0 +1,87 @@
+<!--
+    base.html - Plantilla Base de Coyotex
+    =====================================
+    
+    Esta es la plantilla principal que heredan todas las demás páginas.
+    Define la estructura HTML común: header, navegación, footer y estilos.
+    
+    Bloques disponibles para heredar:
+    - title: Título de la página (default: "Coyotex")
+    - content: Contenido principal de cada página
+-->
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <!-- Configuración básica del documento -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Título dinámico de la página -->
+    <title>{% block title %}Coyotex{% endblock %}</title>
+
+    <!-- Google Fonts: Tipografía Inter para diseño moderno -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Estilos personalizados de la aplicación -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Font Awesome: Biblioteca de iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- ========== HEADER: Navegación principal ========== -->
+    <header>
+        <nav>
+            <!-- Logo de la tienda (enlace a inicio) -->
+            <a href="{{ url_for('store.index') }}" class="logo">Coyotex</a>
+
+            <!-- Enlaces de navegación -->
+            <div class="nav-links">
+                <a href="{{ url_for('store.index') }}">Inicio</a>
+
+                <!-- Icono del carrito con contador de productos -->
+                <a href="#" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+
+                    <!-- Mostrar número de productos solo si hay items en el carrito -->
+                    {% if session.get('carrito') %}
+                    <span class="cart-count">{{ session['carrito']|length }}</span>
+                    {% endif %}
+
+                    <a href="{{ url_for('store.ver_carrito') }}">Carrito</a>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ========== MAIN: Contenido principal ========== -->
+    <main>
+        <!-- Sistema de mensajes flash (notificaciones temporales) -->
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        <div class="flash-messages">
+            {% for message in messages %}
+            <div class="alert">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        <!-- Bloque de contenido que será reemplazado por cada página -->
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- ========== FOOTER: Pie de página ========== -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 Coyotex - Tienda de Ropa Estudiantil</p>
+            <p style="font-size: 0.8rem; margin-top: 0.5rem; color: #888;">Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

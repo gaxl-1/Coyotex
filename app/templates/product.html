@@ -1,0 +1,59 @@
+<!--
+    product.html - Detalle de Producto
+    ===================================
+    
+    Muestra información completa de un producto individual:
+    - Imagen grande
+    - Nombre y precio
+    - Descripción
+    - Botón para añadir al carrito
+-->
+{% extends 'base.html' %}
+
+{% block title %}{{ producto.nombre }} - Coyotex{% endblock %}
+
+{% block content %}
+<!-- ========== CONTENEDOR DE DETALLE DEL PRODUCTO ========== -->
+<div class="product-detail">
+    <!-- Columna izquierda: Imagen del producto -->
+    <div class="detail-image-container">
+        {% if producto.imagen %}
+        <!-- Mostrar imagen si existe -->
+        <img src="{{ url_for('static', filename='images/' + producto.imagen) }}" alt="{{ producto.nombre }}"
+            class="detail-image">
+        {% else %}
+        <!-- Mostrar icono placeholder si no hay imagen -->
+        <div class="detail-image"
+            style="display: flex; align-items: center; justify-content: center; font-size: 5rem; color: #ccc;">
+            <i class="fas fa-tshirt"></i>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Columna derecha: Información del producto -->
+    <div class="detail-info">
+        <!-- Nombre del producto -->
+        <h1>{{ producto.nombre }}</h1>
+
+        <!-- Precio formateado -->
+        <div class="detail-price">${{ "%.2f"|format(producto.precio) }}</div>
+
+        <!-- Descripción del producto -->
+        <p class="detail-desc">{{ producto.descripcion }}</p>
+
+        <!-- Acciones disponibles -->
+        <div style="margin-top: 2rem;">
+            <!-- Botón para añadir al carrito -->
+            <a href="{{ url_for('store.agregar_carrito', producto_id=producto.id) }}" class="btn">
+                <i class="fas fa-shopping-bag"></i> Añadir al Carrito
+            </a>
+            <br><br>
+
+            <!-- Enlace para volver al catálogo -->
+            <a href="{{ url_for('store.index') }}" style="color: var(--light-text); font-size: 0.9rem;">
+                <i class="fas fa-arrow-left"></i> Volver al catálogo
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

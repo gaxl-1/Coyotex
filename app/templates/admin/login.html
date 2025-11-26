@@ -1,0 +1,52 @@
+<!--
+    admin/login.html - Login de Administración
+    ===========================================
+    
+    Formulario de inicio de sesión para acceder al panel de administración.
+    Requiere usuario y contraseña. Muestra mensajes de error si las
+    credenciales son incorrectas.
+-->
+{% extends 'base.html' %}
+
+{% block title %}Login Administración - Coyotex{% endblock %}
+
+{% block content %}
+<!-- Contenedor centrado del formulario de login -->
+<div
+    style="max-width: 400px; margin: 4rem auto; padding: 2rem; border: 1px solid var(--border-color); border-radius: 8px; box-shadow: var(--shadow);">
+    <!-- Título del formulario -->
+    <h2 style="text-align: center; margin-bottom: 2rem;">Acceso Administrativo</h2>
+
+    <!-- Mensajes flash (errores de login) -->
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    {% for message in messages %}
+    <div
+        style="background-color: #ffebee; color: #c62828; padding: 1rem; margin-bottom: 1rem; border-radius: 4px; text-align: center;">
+        {{ message }}
+    </div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <!-- Formulario de login (POST) -->
+    <form method="POST">
+        <!-- Campo de usuario -->
+        <div style="margin-bottom: 1.5rem;">
+            <label for="username" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Usuario</label>
+            <input type="text" id="username" name="username" required
+                style="width: 100%; padding: 0.8rem; border: 1px solid var(--border-color); border-radius: 4px;">
+        </div>
+
+        <!-- Campo de contraseña -->
+        <div style="margin-bottom: 2rem;">
+            <label for="password" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Contraseña</label>
+            <input type="password" id="password" name="password" required
+                style="width: 100%; padding: 0.8rem; border: 1px solid var(--border-color); border-radius: 4px;">
+        </div>
+
+        <!-- Botón de envío -->
+        <button type="submit" class="btn">Ingresar</button>
+    </form>
+</div>
+{% endblock %}

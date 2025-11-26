@@ -1,0 +1,55 @@
+<!--
+    index.html - Página Principal (Catálogo)
+    =========================================
+    
+    Muestra el catálogo completo de productos disponibles en la tienda.
+    Incluye una sección hero con mensaje de bienvenida y un grid de productos.
+-->
+{% extends 'base.html' %}
+
+{% block title %}Inicio - Coyotex{% endblock %}
+
+{% block content %}
+<!-- ========== HERO: Sección de bienvenida ========== -->
+<section class="hero">
+    <h1>Estilo que define tu código</h1>
+    <p>Descubre nuestra nueva colección diseñada para mentes creativas.</p>
+</section>
+
+<!-- ========== GRID DE PRODUCTOS ========== -->
+<section class="product-grid">
+    <!-- Iterar sobre todos los productos recibidos desde el backend -->
+    {% for producto in productos %}
+    <div class="product-card">
+        <!-- Enlace a la página de detalle del producto -->
+        <a href="{{ url_for('store.detalle_producto', producto_id=producto.id) }}">
+            <!-- Mostrar imagen del producto si existe, sino mostrar icono por defecto -->
+            {% if producto.imagen %}
+            <img src="{{ url_for('static', filename='images/' + producto.imagen) }}" alt="{{ producto.nombre }}"
+                class="product-image">
+            {% else %}
+            <!-- Icono de camiseta como placeholder -->
+            <div class="product-image">
+                <i class="fas fa-tshirt"></i>
+            </div>
+            {% endif %}
+        </a>
+
+        <!-- Información del producto -->
+        <div class="product-info">
+            <!-- Nombre del producto (clickeable) -->
+            <a href="{{ url_for('store.detalle_producto', producto_id=producto.id) }}">
+                <h3 class="product-title">{{ producto.nombre }}</h3>
+            </a>
+
+            <!-- Precio formateado a 2 decimales -->
+            <div class="product-price">${{ "%.2f"|format(producto.precio) }}</div>
+
+            <!-- Botón para ver detalles -->
+            <a href="{{ url_for('store.detalle_producto', producto_id=producto.id) }}" class="btn btn-secondary">Ver
+                Detalles</a>
+        </div>
+    </div>
+    {% endfor %}
+</section>
+{% endblock %}

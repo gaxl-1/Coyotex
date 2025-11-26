@@ -1,0 +1,88 @@
+<!--
+    admin/orders.html - Lista de Pedidos
+    =====================================
+    
+    Muestra todos los pedidos recibidos en la tienda.
+    Cada pedido incluye:
+    - Número de pedido y fecha
+    - Total a pagar
+    - Lista de productos comprados
+    - Botón para marcar como completado
+    
+    Si no hay pedidos, muestra un mensaje informativo.
+-->
+{% extends 'base.html' %}
+
+{% block title %}Pedidos - Administración{% endblock %}
+
+{% block content %}
+<!-- Encabezado con título y botón para volver -->
+<div style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center;">
+    <h1>Pedidos Recibidos</h1>
+    <a href="{{ url_for('admin.dashboard') }}" class="btn btn-secondary">Volver al Dashboard</a>
+</div>
+
+<!-- ========== SI HAY PEDIDOS ========== -->
+{% if pedidos %}
+<div style="display: flex; flex-direction: column; gap: 1.5rem;">
+    <!-- Iterar sobre cada pedido -->
+    {% for pedido in pedidos %}
+    <div style="border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; background: #fff;">
+        <!-- Encabezado del pedido: ID, fecha, total y botón completar -->
+        <div
+            style="display: flex; justify-content: space-between; margin-bottom: 1rem; border-bottom: 1px solid #eee; padding-bottom: 0.5rem; align-items: center;">
+            <div>
+                <!-- Número de pedido -->
+                <span style="font-weight: 700; font-size: 1.1rem;">Pedido #{{ pedido.id }}</span>
+                <!-- Fecha formateada -->
+                <span style="color: #666; margin-left: 1rem;">{{ pedido.fecha.strftime('%d/%m/%Y %H:%M') }}</span>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <!-- Total del pedido -->
+                <div style="font-weight: 700; color: var(--primary-color); font-size: 1.2rem;">
+                    ${{ "%.2f"|format(pedido.total) }}
+                </div>
+
+                <!-- Botón para completar pedido (con confirmación) -->
+                <a href="{{ url_for('admin.completar_pedido', id=pedido.id) }}" class="btn"
+                    style="background-color: #27ae60; padding: 0.5rem 1rem; font-size: 0.9rem;"
+                    onclick="return confirm('¿Marcar pedido como completado? Se eliminará de la lista.');">
+                    <i class="fas fa-check"></i> Completar
+                </a>
+            </div>
+        </div>
+
+        <!-- Tabla de productos del pedido -->
+        <table style="width: 100%; font-size: 0.95rem;">
+            <thead>
+                <tr style="text-align: left; color: #666;">
+                    <th>Producto</th>
+                    <th>Cant.</th>
+                    <th>Precio Unit.</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Iterar sobre los detalles (productos) del pedido -->
+                {% for detalle in pedido.detalles %}
+                <tr>
+                    <td style="padding: 0.25rem 0;">{{ detalle.producto_nombre }}</td>
+                    <td style="padding: 0.25rem 0;">x{{ detalle.cantidad }}</td>
+                    <td style="padding: 0.25rem 0;">${{ "%.2f"|format(detalle.precio_unitario) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- ========== SI NO HAY PEDIDOS ========== -->
+{% else %}
+<div style="text-align: center; padding: 4rem; color: #666;">
+    <!-- Icono de bandeja vacía -->
+    <i class="fas fa-inbox" style="font-size: 3rem; margin-bottom: 1rem; color: #ddd;"></i>
+    <p>No hay pedidos registrados aún.</p>
+</div>
+{% endif %}
+{% endblock %}

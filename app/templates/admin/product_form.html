@@ -1,0 +1,82 @@
+<!--
+    admin/product_form.html - Formulario de Producto
+    =================================================
+    
+    Formulario reutilizable para crear y editar productos.
+    Detecta automáticamente si es creación o edición según
+    si se pasa el objeto 'producto' o no.
+    
+    Campos:
+    - Nombre del producto
+    - Precio
+    - Imagen (subida de archivo)
+    - Descripción
+-->
+{% extends 'base.html' %}
+
+{% block title %}{{ 'Editar' if producto else 'Nuevo' }} Producto - Admin{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 2rem auto;">
+    <!-- Título dinámico según modo (crear/editar) -->
+    <h1>{{ 'Editar Producto' if producto else 'Crear Nuevo Producto' }}</h1>
+    <br>
+
+    <!-- Formulario con soporte para subida de archivos (multipart) -->
+    <form method="POST" enctype="multipart/form-data">
+        <!-- Campo: Nombre del producto -->
+        <div style="margin-bottom: 1.5rem;">
+            <label for="nombre" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">
+                Nombre del Producto
+            </label>
+            <input type="text" id="nombre" name="nombre" value="{{ producto.nombre if producto else '' }}" required
+                style="width: 100%; padding: 0.8rem; border: 1px solid var(--border-color); border-radius: 4px;">
+        </div>
+
+        <!-- Campo: Precio -->
+        <div style="margin-bottom: 1.5rem;">
+            <label for="precio" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">
+                Precio ($)
+            </label>
+            <input type="number" step="0.01" id="precio" name="precio" value="{{ producto.precio if producto else '' }}"
+                required
+                style="width: 100%; padding: 0.8rem; border: 1px solid var(--border-color); border-radius: 4px;">
+        </div>
+
+        <!-- Campo: Imagen del producto -->
+        <div style="margin-bottom: 1.5rem;">
+            <label for="imagen" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">
+                Imagen del Producto
+            </label>
+
+            <!-- Si estamos editando y hay imagen, mostrar preview -->
+            {% if producto and producto.imagen %}
+            <div style="margin-bottom: 0.5rem;">
+                <img src="{{ url_for('static', filename='images/' + producto.imagen) }}" alt="Actual"
+                    style="height: 50px;">
+                <small>Actual: {{ producto.imagen }}</small>
+            </div>
+            {% endif %}
+
+            <!-- Input de archivo (acepta solo imágenes) -->
+            <input type="file" id="imagen" name="imagen" accept="image/*"
+                style="width: 100%; padding: 0.8rem; border: 1px solid var(--border-color); border-radius: 4px;">
+        </div>
+
+        <!-- Campo: Descripción -->
+        <div style="margin-bottom: 2rem;">
+            <label for="descripcion" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">
+                Descripción
+            </label>
+            <textarea id="descripcion" name="descripcion" rows="5"
+                style="width: 100%; padding: 0.8rem; border: 1px solid var(--border-color); border-radius: 4px; font-family: inherit;">{{ producto.descripcion if producto else '' }}</textarea>
+        </div>
+
+        <!-- Botones de acción -->
+        <div style="display: flex; gap: 1rem;">
+            <button type="submit" class="btn">Guardar Producto</button>
+            <a href="{{ url_for('admin.dashboard') }}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+<!--
+    success.html - Confirmación de Compra
+    ======================================
+    
+    Página que se muestra después de completar una compra exitosamente.
+    Muestra el número de pedido generado y un mensaje de agradecimiento.
+-->
+{% extends 'base.html' %}
+
+{% block title %}¡Compra Exitosa! - Coyotex{% endblock %}
+
+{% block content %}
+<div style="text-align: center; padding: 4rem 0; max-width: 600px; margin: 0 auto;">
+    <!-- Icono de éxito (check verde) -->
+    <div
+        style="width: 80px; height: 80px; background-color: #e8f5e9; color: #2e7d32; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin: 0 auto 2rem;">
+        <i class="fas fa-check"></i>
+    </div>
+
+    <!-- Mensaje de agradecimiento -->
+    <h1 style="margin-bottom: 1rem;">¡Gracias por tu compra!</h1>
+
+    <!-- Número de pedido generado -->
+    <p style="font-size: 1.2rem; color: var(--light-text); margin-bottom: 2rem;">
+        Tu pedido <strong>#{{ pedido_id }}</strong> ha sido registrado correctamente.
+    </p>
+
+    <!-- Nota informativa (esto es una demo) -->
+    <div
+        style="background-color: #f9f9f9; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem; font-size: 0.9rem; color: #666;">
+        <p>Esta es una demostración. No se ha realizado ningún cargo real.</p>
+        <p>Puedes ver este pedido en el Panel de Administración.</p>
+    </div>
+
+    <!-- Botón para volver a la tienda -->
+    <a href="{{ url_for('store.index') }}" class="btn">Seguir Comprando</a>
+</div>
+{% endblock %}
